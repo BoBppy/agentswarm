@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="AgentSwarm — Cross-Device, Cross-Harness Multi-Agent Orchestration Control Plane">
+  <defs>
+    <pattern id="dot-grid-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#30363d" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <!-- Main canvas -->
+  <rect x="1" y="1" width="1198" height="358" rx="14" fill="#0d1117" stroke="#21262d" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1196" height="356" rx="13" fill="url(#dot-grid-dark)"/>
+
+  <!-- Subtle top tactical accent hairline -->
+  <line x1="56" y1="1.5" x2="290" y2="1.5" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+  <line x1="298" y1="1.5" x2="412" y2="1.5" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Subtle horizontal divider separating hero header & metrics strip -->
+  <line x1="56" y1="252" x2="1144" y2="252" stroke="#21262d" stroke-width="1"/>
+
+  <!-- Eyebrow pill -->
+  <g transform="translate(56, 36)">
+    <rect x="0" y="0" width="448" height="26" rx="13" fill="#141820" stroke="#2a3240" stroke-width="1"/>
+    <circle cx="16" cy="13" r="4" fill="#10b981"/>
+    <circle cx="16" cy="13" r="7" fill="#10b981" opacity="0.22"/>
+    <text x="30" y="17" fill="#9ca3af" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" letter-spacing="0.45">OPEN-SOURCE CONTROL PLANE · ZERO LLM KEYS · NODE SQLITE</text>
+  </g>
+
+  <!-- Brand Lockup: Geometric Hex-Mesh Mark + Wordmark -->
+  <g transform="translate(56, 84)">
+    <!-- Embedded 68x68 Logo Mark -->
+    <g transform="scale(0.53125)">
+      <rect x="6" y="6" width="116" height="116" rx="26" fill="#141820" stroke="#303a4a" stroke-width="2.5"/>
+      <polygon points="64,28 95.18,46 95.18,82 64,100 32.82,82 32.82,46" fill="#0d1117" stroke="#475569" stroke-width="2.6" stroke-linejoin="round"/>
+      <g stroke="#334155" stroke-width="2.2" stroke-linecap="round">
+        <line x1="64" y1="64" x2="95.18" y2="46"/>
+        <line x1="64" y1="64" x2="64" y2="100"/>
+        <line x1="64" y1="64" x2="32.82" y2="46"/>
+      </g>
+      <g stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round">
+        <line x1="64" y1="64" x2="64" y2="28"/>
+        <line x1="64" y1="64" x2="95.18" y2="82"/>
+        <line x1="64" y1="64" x2="32.82" y2="82"/>
+      </g>
+      <circle cx="64" cy="28" r="6" fill="#38bdf8" stroke="#141820" stroke-width="2.5"/>
+      <circle cx="95.18" cy="46" r="5" fill="#e6eaf0" stroke="#141820" stroke-width="2.2"/>
+      <circle cx="95.18" cy="82" r="6" fill="#10b981" stroke="#141820" stroke-width="2.5"/>
+      <circle cx="64" cy="100" r="5" fill="#e6eaf0" stroke="#141820" stroke-width="2.2"/>
+      <circle cx="32.82" cy="82" r="6" fill="#f59e0b" stroke="#141820" stroke-width="2.5"/>
+      <circle cx="32.82" cy="46" r="5" fill="#e6eaf0" stroke="#141820" stroke-width="2.2"/>
+      <circle cx="64" cy="64" r="12" fill="#141820" stroke="#f0f6fc" stroke-width="3.4"/>
+      <circle cx="64" cy="64" r="4.8" fill="#10b981"/>
+    </g>
+
+    <!-- Bold Wordmark -->
+    <text x="86" y="49" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="48" font-weight="750" letter-spacing="-1.2">AgentSwarm</text>
+  </g>
+
+  <!-- Punchy Subtitle & Secondary Technical Line -->
+  <text x="56" y="188" fill="#c9d1d9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500">Cross-Device, Cross-Harness Multi-Agent Orchestration Control Plane</text>
+  <text x="56" y="218" fill="#7c8798" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="12.5">Device-sovereign hard-stop · CAS Claims · 3-Layer Living Case Files · Auto-Evolving FTS5 KB</text>
+
+  <!-- Right-Side Tactical Live-Node Constellation Motif -->
+  <g transform="translate(770, 26)">
+    <!-- Subtle telemetry frame -->
+    <rect x="0" y="0" width="374" height="206" rx="10" fill="#11161f" stroke="#21262d" stroke-width="1"/>
+    <!-- Frame header micro-label -->
+    <text x="16" y="20" fill="#64748b" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10" letter-spacing="0.6">LIVE MESH TOPOLOGY</text>
+    <circle cx="332" cy="16" r="3.5" fill="#10b981"/>
+    <text x="342" y="20" fill="#10b981" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10">SSE</text>
+    <line x1="1" y1="30" x2="373" y2="30" stroke="#1e2430" stroke-width="1"/>
+
+    <!-- Orbiting guide ring -->
+    <circle cx="187" cy="118" r="70" fill="none" stroke="#1f2735" stroke-width="1" stroke-dasharray="3 4"/>
+
+    <!-- Spoke lines from center hub (187, 118) to 6 harness chips -->
+    <g stroke-width="1.25">
+      <line x1="187" y1="118" x2="108" y2="62" stroke="#38bdf8" opacity="0.6"/>
+      <line x1="187" y1="118" x2="266" y2="62" stroke="#10b981" opacity="0.6"/>
+      <line x1="187" y1="118" x2="304" y2="118" stroke="#f59e0b" opacity="0.65"/>
+      <line x1="187" y1="118" x2="266" y2="174" stroke="#38bdf8" opacity="0.6"/>
+      <line x1="187" y1="118" x2="108" y2="174" stroke="#10b981" opacity="0.6"/>
+      <line x1="187" y1="118" x2="70" y2="118" stroke="#ef4444" opacity="0.55" stroke-dasharray="4 3"/>
+    </g>
+
+    <!-- Central Control Plane Hex Hub -->
+    <polygon points="187,88 213,103 213,133 187,148 161,133 161,103" fill="#0d1117" stroke="#e6eaf0" stroke-width="1.6"/>
+    <text x="187" y="114" text-anchor="middle" fill="#f0f6fc" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">MCP</text>
+    <text x="187" y="128" text-anchor="middle" fill="#7c8798" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="9">WAL+SSE</text>
+
+    <!-- 6 Harness Nodes -->
+    <!-- AGY (top-left) -->
+    <g transform="translate(56, 48)">
+      <rect x="0" y="0" width="76" height="26" rx="5" fill="#161c26" stroke="#2d3748" stroke-width="1"/>
+      <circle cx="13" cy="13" r="3.5" fill="#38bdf8"/>
+      <text x="45" y="17" text-anchor="middle" fill="#e6eaf0" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="600">AGY</text>
+    </g>
+    <!-- Pi (top-right) -->
+    <g transform="translate(242, 48)">
+      <rect x="0" y="0" width="76" height="26" rx="5" fill="#161c26" stroke="#2d3748" stroke-width="1"/>
+      <circle cx="13" cy="13" r="3.5" fill="#10b981"/>
+      <text x="45" y="17" text-anchor="middle" fill="#e6eaf0" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="600">Pi</text>
+    </g>
+    <!-- DSHU (mid-right) -->
+    <g transform="translate(278, 105)">
+      <rect x="0" y="0" width="80" height="26" rx="5" fill="#161c26" stroke="#3b3220" stroke-width="1"/>
+      <circle cx="13" cy="13" r="3.5" fill="#f59e0b"/>
+      <text x="47" y="17" text-anchor="middle" fill="#e6eaf0" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="600">DSHU</text>
+    </g>
+    <!-- Codex (bottom-right) -->
+    <g transform="translate(242, 162)">
+      <rect x="0" y="0" width="76" height="26" rx="5" fill="#161c26" stroke="#2d3748" stroke-width="1"/>
+      <circle cx="13" cy="13" r="3.5" fill="#38bdf8"/>
+      <text x="45" y="17" text-anchor="middle" fill="#e6eaf0" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="600">Codex</text>
+    </g>
+    <!-- Claude (bottom-left) -->
+    <g transform="translate(56, 162)">
+      <rect x="0" y="0" width="76" height="26" rx="5" fill="#161c26" stroke="#2d3748" stroke-width="1"/>
+      <circle cx="13" cy="13" r="3.5" fill="#10b981"/>
+      <text x="45" y="17" text-anchor="middle" fill="#e6eaf0" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="600">Claude</text>
+    </g>
+    <!-- DSH (mid-left) -->
+    <g transform="translate(16, 105)">
+      <rect x="0" y="0" width="76" height="26" rx="5" fill="#161c26" stroke="#3b2326" stroke-width="1"/>
+      <circle cx="13" cy="13" r="3.5" fill="#ef4444"/>
+      <text x="45" y="17" text-anchor="middle" fill="#e6eaf0" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="11" font-weight="600">DSH</text>
+    </g>
+  </g>
+
+  <!-- 4 Bottom Metric Callout Cards -->
+  <!-- Card 1: 6 Harnesses -->
+  <g transform="translate(56, 270)">
+    <rect x="0" y="0" width="260" height="64" rx="8" fill="#141820" stroke="#21262d" stroke-width="1"/>
+    <circle cx="18" cy="23" r="4" fill="#38bdf8"/>
+    <text x="30" y="28" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="650">6 Harnesses</text>
+    <text x="16" y="48" fill="#7c8798" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10">AGY · DSH · DSHU · Pi · Codex · Claude</text>
+  </g>
+
+  <!-- Card 2: Streamable HTTP MCP -->
+  <g transform="translate(332, 270)">
+    <rect x="0" y="0" width="260" height="64" rx="8" fill="#141820" stroke="#21262d" stroke-width="1"/>
+    <circle cx="18" cy="23" r="4" fill="#10b981"/>
+    <text x="30" y="28" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="650">Streamable HTTP MCP</text>
+    <text x="16" y="48" fill="#7c8798" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10">5-tool lean surface · 1-cmd join</text>
+  </g>
+
+  <!-- Card 3: -83% Token Schema -->
+  <g transform="translate(608, 270)">
+    <rect x="0" y="0" width="260" height="64" rx="8" fill="#141820" stroke="#21262d" stroke-width="1"/>
+    <circle cx="18" cy="23" r="4" fill="#f59e0b"/>
+    <text x="30" y="28" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="650">-83% Token Schema</text>
+    <text x="16" y="48" fill="#7c8798" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10">14,459 B → 2,489 B per turn</text>
+  </g>
+
+  <!-- Card 4: 29ms Hard-Stop -->
+  <g transform="translate(884, 270)">
+    <rect x="0" y="0" width="260" height="64" rx="8" fill="#141820" stroke="#21262d" stroke-width="1"/>
+    <circle cx="18" cy="23" r="4" fill="#ef4444"/>
+    <text x="30" y="28" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="650">29ms Hard-Stop</text>
+    <text x="16" y="48" fill="#7c8798" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="10">Device-sovereign local SSE kill</text>
+  </g>
+</svg>

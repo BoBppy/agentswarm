@@ -1,0 +1,103 @@
+# AgentSwarm — Public VPS HTTPS Reverse Proxy (Caddy 2)
+#
+# Usage:
+#   1. Point DNS A/AAAA record for swarm.example.com to your VPS.
+#   2. Copy this file to Caddyfile and replace `swarm.example.com`.
+#   3. Run Caddy (automatically provisions & renews Let's Encrypt TLS).
+#
+# CRITICAL:
+#   - `flush_interval -1` disables response buffering so SSE (`/events`) and
+#     Streamable HTTP MCP (`/mcp`, including 5s `notifications/progress` frames)
+#     deliver events in real time without stalling harnesses.
+#   - Compression (`encode`) is intentionally omitted on `/events` and `/mcp`
+#     because gzip/zstd buffering can hold small SSE/progress chunks.
+
+swarm.example.com {
+    # Allow reasonably sized challenge artifact uploads
+    request_body {
+        max_size 100MB
+    }
+
+    # SSE event stream & Streamable HTTP MCP: zero buffering, no compression, no idle read cut
+    @streaming {
+        path /events /events/* /mcp /mcp/*
+    }
+    handle @streaming {
+        reverse_proxy 127.0.0.1:8765 {
+            flush_interval -1
+            header_up X-Real-IP {remote_host}
+            transport http {
+                read_timeout 0
+                write_timeout 0
+                response_header_timeout 60s
+            }
+        }
+    }
+
+    # REST API + Web War-Room SPA (compression safe here)
+    handle {
+        encode zstd gzip
+        reverse_proxy 127.0.0.1:8765 {
+            flush_interval -1
+            header_up X-Real-IP {remote_host}
+        }
+    }
+
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+    }
+}
+
+# =============================================================================
+# Nginx Equivalent (if you already run Nginx + Certbot on your VPS)
+# =============================================================================
+#
+# server {
+#     listen 443 ssl http2;
+#     server_name swarm.example.com;
+#
+#     ssl_certificate     /etc/letsencrypt/live/swarm.example.com/fullchain.pem;
+#     ssl_certificate_key /etc/letsencrypt/live/swarm.example.com/privkey.pem;
+#
+#     client_max_body_size 100m;
+#
+#     # SSE (/events) & Streamable HTTP MCP (/mcp): disable all buffering & gzip
+#     location ~ ^/(events|mcp)(/|$) {
+#         proxy_pass http://127.0.0.1:8765;
+#         proxy_http_version 1.1;
+#         proxy_set_header Host $host;
+#         proxy_set_header X-Real-IP $remote_addr;
+#         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+#         proxy_set_header X-Forwarded-Proto $scheme;
+#         proxy_set_header Connection "";
+#
+#         proxy_buffering off;
+#         proxy_request_buffering off;
+#         proxy_cache off;
+#         gzip off;
+#         chunked_transfer_encoding on;
+#         # Also honor/forward X-Accel-Buffering: no; for zero-buffer SSE & MCP streaming
+#         add_header X-Accel-Buffering no always;
+#
+#         proxy_read_timeout 3600s;
+#         proxy_send_timeout 3600s;
+#     }
+#
+#     # REST API + Web War-Room SPA
+#     location / {
+#         proxy_pass http://127.0.0.1:8765;
+#         proxy_http_version 1.1;
+#         proxy_set_header Host $host;
+#         proxy_set_header X-Real-IP $remote_addr;
+#         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+#         proxy_set_header X-Forwarded-Proto $scheme;
+#         proxy_set_header Connection "";
+#         proxy_buffering off;
+#         add_header X-Accel-Buffering no always;
+#     }
+# }
+#
+# Tip for teammates using local HTTP proxies (Clash / Surge / V2Ray):
+#   Add your LAN/Tailscale host or domain to NO_PROXY, e.g.:
+#   export NO_PROXY="localhost,127.0.0.1,10.0.0.0/8,192.168.0.0/16,.ts.net,swarm.example.com"

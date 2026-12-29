@@ -1,0 +1,49 @@
+{
+  "name": "@agentswarm/cli",
+  "version": "0.1.0",
+  "description": "Cross-platform CLI for AgentSwarm: server lifecycle, 6-harness onboarding, device-sovereign hard-stop wrapper, and WAL-safe snapshots.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BoBppy/agentswarm.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/BoBppy/agentswarm#readme",
+  "bugs": {
+    "url": "https://github.com/BoBppy/agentswarm/issues"
+  },
+  "keywords": [
+    "agentswarm",
+    "cli",
+    "mcp",
+    "multi-agent",
+    "ctf",
+    "hard-stop"
+  ],
+  "type": "module",
+  "bin": {
+    "agentswarm": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@agentswarm/core": "workspace:*",
+    "@agentswarm/packs": "workspace:*",
+    "@agentswarm/server": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"const fs=require('node:fs'); try{fs.chmodSync('dist/bin.js',0o755);}catch{}\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm build && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "clean": "node -e \"const fs=require('node:fs'); fs.rmSync('dist',{recursive:true,force:true}); fs.rmSync('dist-test',{recursive:true,force:true});\""
+  }
+}

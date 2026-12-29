@@ -1,0 +1,47 @@
+{
+  "name": "@agentswarm/server",
+  "version": "0.1.0",
+  "description": "Zero-LLM-key AgentSwarm control plane server with 5-tool lean Streamable HTTP MCP, REST, SSE, and hardened security gates.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BoBppy/agentswarm.git",
+    "directory": "packages/server"
+  },
+  "homepage": "https://github.com/BoBppy/agentswarm#readme",
+  "bugs": {
+    "url": "https://github.com/BoBppy/agentswarm/issues"
+  },
+  "keywords": [
+    "agentswarm",
+    "mcp",
+    "mcp-server",
+    "streamable-http",
+    "sse",
+    "multi-agent"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@agentswarm/core": "workspace:*",
+    "@agentswarm/packs": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "zod": "^3.24.2"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm build && node --test dist/test/*.test.js",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  }
+}

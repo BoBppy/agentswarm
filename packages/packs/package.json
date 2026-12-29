@@ -1,0 +1,51 @@
+{
+  "name": "@agentswarm/packs",
+  "version": "0.1.0",
+  "description": "Strongly typed domain packs for AgentSwarm (pack-ctf Submission Governor and pack-dev review gates).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BoBppy/agentswarm.git",
+    "directory": "packages/packs"
+  },
+  "homepage": "https://github.com/BoBppy/agentswarm#readme",
+  "bugs": {
+    "url": "https://github.com/BoBppy/agentswarm/issues"
+  },
+  "keywords": [
+    "agentswarm",
+    "ctf",
+    "domain-packs",
+    "multi-agent",
+    "workflow"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./ctf": {
+      "types": "./dist/src/ctf/index.d.ts",
+      "import": "./dist/src/ctf/index.js"
+    },
+    "./dev": {
+      "types": "./dist/src/dev/index.d.ts",
+      "import": "./dist/src/dev/index.js"
+    }
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@agentswarm/core": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm build && node --test dist/test/*.test.js",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  }
+}

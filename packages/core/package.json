@@ -1,0 +1,41 @@
+{
+  "name": "@agentswarm/core",
+  "version": "0.1.0",
+  "description": "Domain-agnostic multi-agent coordination engine (SQLite WAL+FTS5, CAS claims, living case files, sanitizer, and self-evolving KB).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BoBppy/agentswarm.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/BoBppy/agentswarm#readme",
+  "bugs": {
+    "url": "https://github.com/BoBppy/agentswarm/issues"
+  },
+  "keywords": [
+    "agentswarm",
+    "multi-agent",
+    "coordination",
+    "sqlite",
+    "fts5",
+    "knowledge-base"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"const fs=require('node:fs'); fs.mkdirSync('dist/src/db',{recursive:true}); fs.copyFileSync('src/db/schema.sql','dist/src/db/schema.sql');\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm build && node --test dist/test/*.test.js",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  }
+}

@@ -1,0 +1,77 @@
+# AgentSwarm — 1-command VPS / LAN deployment
+#
+# Quick start (from deploy/ directory):
+#   AGENTSWARM_ADMIN_TOKEN="change-me-strong-token" \
+#   AGENTSWARM_DEFAULT_PROJECT="ctf2027" \
+#   docker compose up -d --build
+#
+# Or create a deploy/.env file with:
+#   AGENTSWARM_PORT=8765
+#   AGENTSWARM_BIND=127.0.0.1            # Use 127.0.0.1 behind Caddy/Nginx, or 0.0.0.0 for direct LAN/Tailscale
+#   AGENTSWARM_DATA_DIR=/data
+#   AGENTSWARM_ADMIN_TOKEN=change-me-strong-token
+#   AGENTSWARM_DEFAULT_PROJECT=ctf2027
+#   AGENTSWARM_DEFAULT_PACK=ctf          # ctf | dev
+#   AGENTSWARM_PUBLIC_URL=https://swarm.example.com
+
+services:
+  agentswarm:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: agentswarm:latest
+    container_name: agentswarm
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 15s
+    ports:
+      - "${AGENTSWARM_BIND:-127.0.0.1}:${AGENTSWARM_PORT:-8765}:${AGENTSWARM_PORT:-8765}"
+    environment:
+      NODE_ENV: production
+      AGENTSWARM_HOST: "0.0.0.0"
+      AGENTSWARM_PORT: "${AGENTSWARM_PORT:-8765}"
+      AGENTSWARM_DATA_DIR: "${AGENTSWARM_DATA_DIR:-/data}"
+      # Leave empty to auto-generate and log a bootstrap admin token on first boot
+      AGENTSWARM_ADMIN_TOKEN: "${AGENTSWARM_ADMIN_TOKEN:-}"
+      AGENTSWARM_DEFAULT_PROJECT: "${AGENTSWARM_DEFAULT_PROJECT:-default}"
+      AGENTSWARM_DEFAULT_PACK: "${AGENTSWARM_DEFAULT_PACK:-ctf}"
+      AGENTSWARM_PUBLIC_URL: "${AGENTSWARM_PUBLIC_URL:-}"
+    volumes:
+      # Named volume avoids host UID/GID permission issues for the non-root container user.
+      # For a host bind mount instead, ensure ownership matches the container user and use:
+      # - ./data:${AGENTSWARM_DATA_DIR:-/data}
+      - agentswarm_data:${AGENTSWARM_DATA_DIR:-/data}
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:' + (process.env.AGENTSWARM_PORT || 8765) + '/api/v1/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+  # Optional: Uncomment to run Caddy alongside AgentSwarm for automatic VPS HTTPS.
+  # Copy Caddyfile.example -> Caddyfile and set your real domain first.
+  # caddy:
+  #   image: caddy:2-alpine
+  #   container_name: agentswarm-caddy
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./Caddyfile:/etc/caddy/Caddyfile:ro
+  #     - caddy_data:/data
+  #     - caddy_config:/config
+  #   depends_on:
+  #     agentswarm:
+  #       condition: service_healthy
+
+volumes:
+  agentswarm_data:
+  # caddy_data:
+  # caddy_config:

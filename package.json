@@ -1,0 +1,41 @@
+{
+  "name": "agentswarm-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cross-device, multi-harness semantic coordination control plane, Web War-Room, and device-sovereign hard-stop wrapper for multi-agent teams.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BoBppy/agentswarm.git"
+  },
+  "homepage": "https://github.com/BoBppy/agentswarm#readme",
+  "bugs": {
+    "url": "https://github.com/BoBppy/agentswarm/issues"
+  },
+  "keywords": [
+    "agentswarm",
+    "mcp",
+    "multi-agent",
+    "ai-agents",
+    "ctf",
+    "collaboration",
+    "control-plane",
+    "sqlite"
+  ],
+  "type": "module",
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "build": "pnpm -r run --if-present build",
+    "test": "pnpm -r run --if-present test",
+    "typecheck": "pnpm -r run --if-present typecheck",
+    "clean": "pnpm -r run --if-present clean",
+    "serve": "node packages/cli/dist/bin.js serve"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}
